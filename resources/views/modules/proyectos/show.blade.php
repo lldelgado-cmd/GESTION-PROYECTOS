@@ -71,34 +71,61 @@
         </div>
     </div>
 
-    <!-- ================= KPIs ================= -->
-    <div class="row g-3 mb-4">
+   <!-- ================= KPIs ================= -->
+<div class="row g-3 mb-4">
 
-        <div class="col-md-3">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <small class="text-muted">Total de Tareas</small>
-                    <h4 class="fw-bold mt-1">{{ $tareas->count() }}</h4>
-                </div>
+    <!-- Total de Tareas -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <small class="text-muted">Total de Tareas</small>
+                <h4 class="fw-bold mt-1">{{ $tareas->count() }}</h4>
             </div>
         </div>
-
-        <div class="col-md-3">
-            <div class="card shadow-sm text-center">
-                <div class="card-body">
-                    <small class="text-muted">Riesgo / Vencidas</small>
-                    <h4 class="fw-bold text-danger mt-1">
-                        {{
-                            $tareas->filter(fn($t) =>
-                                in_array($t->estado_tiempo, ['Riesgo', 'Vencida'])
-                            )->count()
-                        }}
-                    </h4>
-                </div>
-            </div>
-        </div>
-
     </div>
+
+    <!-- Riesgo / Vencidas -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <small class="text-muted">Riesgo / Vencidas</small>
+                <h4 class="fw-bold text-danger mt-1">
+                    {{
+                        $tareas->filter(fn($t) =>
+                            in_array($t->estado_tiempo, ['Riesgo', 'Vencida'])
+                        )->count()
+                    }}
+                </h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Días Programados -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <small class="text-muted">Días Programados</small>
+                <h4 class="fw-bold text-primary mt-1">
+                    {{ $diasProgramados ?? 0 }}
+                </h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Días Ejecutados -->
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <small class="text-muted">Días Ejecutados</small>
+                <h4 class="fw-bold text-success mt-1">
+                    {{ $diasEjecutados ?? 0 }}
+                </h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
 
     <!-- ================= TAREAS ================= -->
     <div class="card shadow-sm mb-4">

@@ -42,7 +42,7 @@
                         <th>Estrategia</th>
                         <th>Área</th>
                         <th>Cadena</th>
-                        <th>Líder</th>
+                        <th>responsable</th>
                         <th>Sponsor</th>
                         <th>Presupuesto</th>
                         <th class="text-center">Acciones</th>

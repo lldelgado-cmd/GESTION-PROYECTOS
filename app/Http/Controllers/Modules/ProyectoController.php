@@ -197,6 +197,7 @@ class ProyectoController extends Controller
             'EXEC sp_tareas_crud @accion = ?, @idproyecto = ?',
             ['LISTAR', $id]
         ));
+        //DD($tareas);
 
         return view(
             'modules.proyectos.cronograma',

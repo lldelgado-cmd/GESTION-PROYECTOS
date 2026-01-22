@@ -11,7 +11,7 @@ use App\Http\Controllers\Modules\{
     AreaController,
     EstadoController,
     RolController
-};
+}; 
 
 Route::get('/', function () {
     return view('welcome');
